@@ -262,6 +262,12 @@ class Blackjack:
         else:
             return self.result
 
+class Game:
+    def __init__(self, money=1000, default_wager=100):
+        self.money = money
+        self.default_wager = default_wager
+        self.deck = Deck(auto_shuffle=True)
+        self.blackjack = Blackjack(self.deck)
 
 suits = ["Spades", "Diamonds", "Clubs", "Hearts"]
 ranks = ["Ace", "2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King"]
